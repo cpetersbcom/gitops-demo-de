@@ -1,8 +1,8 @@
 apiVersion: cluster.x-k8s.io/v1beta2
 kind: Cluster
 metadata:
-  name: experiment1
-  namespace: cpeters-dev1-zg2v4
+  name: dev-experiment1
+  namespace: cpeters-de-dev-dblb5
 spec:
   clusterNetwork:
     pods:
@@ -35,7 +35,7 @@ spec:
     workers:
       machineDeployments:
         - class: node-pool
-          name: sandbox3-np-mk8n
+          name: dev-experiment1-nodepool
           replicas: 1
           metadata:
             annotations:

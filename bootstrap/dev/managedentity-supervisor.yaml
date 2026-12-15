@@ -2,12 +2,12 @@ apiVersion: argocd-service.vsphere.vmware.com/v1alpha1
 kind: ManagedEntity
 metadata:
   name: supervisor
-  namespace: cpeters-dev1-zg2v4
+  namespace: cpeters-de-dev-dblb5
 spec:
-  clusterName: dev1-supervisor
-  argoCDProject: dev1-capi
+  clusterName: dev-supervisor
+  argoCDProject: dev-capi
   targetRef:
     apiGroup: ""
     kind: Namespace
-    name: cpeters-dev1-zg2v4
+    name: cpeters-de-dev-dblb5
     project: default-project

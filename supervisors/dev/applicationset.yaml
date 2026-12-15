@@ -1,29 +1,29 @@
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
-  name: dev1-capi
-  namespace: cpeters-dev1-zg2v4
+  name: dev-capi
+  namespace: cpeters-de-dev-dblb5
 spec:
   goTemplate: true
   goTemplateOptions: ["missingkey=error"]
   generators:
   - git:
-      repoURL: https://github.com/cpetersbcom/nt-vks-gitops.git
+      repoURL: https://github.com/cpetersbcom/gitops-demo-de.git
       revision: HEAD
       directories:
-      - path: supervisors/dev1/clusters/*
+      - path: supervisors/dev/clusters/*
   template:
     metadata:
-      name: 'dev1-{{.path.basename}}'
+      name: 'dev-{{.path.basename}}'
     spec:
-      project: dev1-capi
+      project: dev-capi
       source:
-        repoURL: https://github.com/cpetersbcom/nt-vks-gitops.git
+        repoURL: https://github.com/cpetersbcom/gitops-demo-de.git
         targetRevision: HEAD
         path: '{{.path.path}}'
       destination:
-        server: https://auto.vcf02.showcase.tmm.broadcom.lab/proxy/k8s/namespaces/urn:vcloud:namespace:33133489-84b6-404f-b5f2-6c59298d5858
-        namespace: cpeters-dev1-zg2v4
+        server: dev-supervisor
+        namespace: cpeters-de-dev-dblb5
       syncPolicy:
         automated:
           prune: false

@@ -1,13 +1,12 @@
 apiVersion: argocd-service.vsphere.vmware.com/v1alpha1
 kind: ManagedEntity
 metadata:
-  name: cluster-experiment1
-  namespace: cpeters-dev1-zg2v4
+  name: cluster-dev-sandbox2
+  namespace: cpeters-de-dev-dblb5
 spec:
   targetRef:
     apiGroup: cluster.x-k8s.io
     kind: Cluster
-    name: experiment1
-    namespace: cpeters-dev1-zg2v4
+    name: dev-sandbox2
+    namespace: cpeters-de-dev-dblb5
     project: default-project
-

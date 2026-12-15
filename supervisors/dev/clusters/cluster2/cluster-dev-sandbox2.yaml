@@ -1,8 +1,8 @@
 apiVersion: cluster.x-k8s.io/v1beta2
 kind: Cluster
 metadata:
-  name: sandbox1
-  namespace: cpeters-dev1-zg2v4
+  name: dev-sandbox2
+  namespace: cpeters-de-dev-dblb5
 spec:
   clusterNetwork:
     pods:
@@ -16,8 +16,7 @@ spec:
     classRef:
       name: builtin-generic-v3.7.0
       namespace: vmware-system-vks-public
-    # version: v1.35.8---vmware.2-vkr.3
-    version: v1.36.4---vmware.2-vkr.3
+    version: v1.35.8---vmware.2-vkr.3
     variables:
       - name: vmClass
         value: best-effort-medium
@@ -36,7 +35,7 @@ spec:
     workers:
       machineDeployments:
         - class: node-pool
-          name: sandbox1-np-mk8n
+          name: dev-sandbox2-nodepool
           replicas: 1
           metadata:
             annotations:

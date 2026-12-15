@@ -1,15 +1,15 @@
 apiVersion: addons.kubernetes.vmware.com/v1alpha1
 kind: AddonInstall
 metadata:
-  name: cert-manager-sandbox1
-  namespace: cpeters-dev1-zg2v4
+  name: cert-manager-dev-cluster1
+  namespace: cpeters-de-dev-dblb5
 spec:
   addonRef:
     name: cert-manager
   clusters:
   - selector:
       matchLabels:
-        cluster.x-k8s.io/cluster-name: experiment1
+        cluster.x-k8s.io/cluster-name: dev-cluster1
   crossNamespaceSelection: Blocked
   releaseFilter:
     ref:
