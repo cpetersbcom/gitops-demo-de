@@ -22,7 +22,7 @@ spec:
         targetRevision: HEAD
         path: '{{.path.path}}'
       destination:
-        server: dev-supervisor
+        name: dev-supervisor
         namespace: cpeters-de-dev-dblb5
       syncPolicy:
         automated:
