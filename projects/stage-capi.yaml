@@ -1,15 +1,15 @@
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject
 metadata:
-  name: uat1-capi
-  namespace: cpeters-uat1-z4w5j
+  name: stage-capi
+  namespace: cpeters-de-stage-jn95s
 spec:
-  description: UAT1 Supervisor Cluster Lifecycle Management
+  description: Stage Supervisor Cluster Lifecycle Management
   sourceRepos:
-    - https://github.com/cpetersbcom/nt-vks-gitops.git
+    - https://github.com/cpetersbcom/gitops-demo-de.git
   destinations:
-    - name: uat1-supervisor
-      namespace: cpeters-uat1-z4w5j
+    - name: stage-supervisor
+      namespace: cpeters-de-stage-jn95s
   clusterResourceWhitelist: []
   namespaceResourceWhitelist:
     - group: 'argoproj.io'
@@ -32,10 +32,10 @@ spec:
       groups:
         - christopher.peters@broadcom.com
       policies:
-        - p, proj:uat1-capi:observer, applications, get, platform-bootstrap/*, allow
+        - p, proj:stage-capi:observer, applications, get, platform-bootstrap/*, allow
     - name: operator
       groups:
         - christopher.peters@broadcom.com
       policies:
-        - p, proj:uat1-capi:operator, applications, get, uat1-capi/*, allow
-        - p, proj:uat1-capi:operator, applications, sync, uat1-capi/*, allow
+        - p, proj:stage-capi:operator, applications, get, stage-capi/*, allow
+        - p, proj:stage-capi:operator, applications, sync, stage-capi/*, allow

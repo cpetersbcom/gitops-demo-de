@@ -1,8 +1,8 @@
 apiVersion: cluster.x-k8s.io/v1beta2
 kind: Cluster
 metadata:
-  name: uat1
-  namespace: cpeters-uat1-z4w5j
+  name: stage-uat1
+  namespace: cpeters-de-stage-jn95s
 spec:
   clusterNetwork:
     pods:
@@ -22,11 +22,6 @@ spec:
         value: best-effort-medium
       - name: storageClass
         value: lvn-w01d-cl01-optimal-datastore-default-policy-autoraid
-      - name: vsphereOptions
-        value:
-          persistentVolumes:
-            defaultStorageClass: >-
-              lvn-w01d-cl01-optimal-datastore-default-policy-autoraid-latebinding
     controlPlane:
       replicas: 1
       metadata:
@@ -35,7 +30,7 @@ spec:
     workers:
       machineDeployments:
         - class: node-pool
-          name: uat1-np-z4w5j
+          name: stage-uat1-nodepool
           replicas: 1
           metadata:
             annotations:

@@ -1,31 +1,29 @@
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
-  name: uat1-capi
-  namespace: cpeters-uat1-z4w5j
+  name: stage-capi
+  namespace: cpeters-de-stage-jn95s
 spec:
   goTemplate: true
   goTemplateOptions: ["missingkey=error"]
   generators:
   - git:
-      repoURL: https://github.com/cpetersbcom/nt-vks-gitops.git
+      repoURL: https://github.com/cpetersbcom/gitops-demo-de.git
       revision: HEAD
       directories:
-      - path: supervisors/uat1/clusters/*
+      - path: supervisors/stage/clusters/*
   template:
     metadata:
-      name: 'uat1-{{.path.basename}}'
+      name: 'stage-{{.path.basename}}'
     spec:
-      project: uat1-capi
+      project: stage-capi
       source:
-        repoURL: https://github.com/cpetersbcom/nt-vks-gitops.git
+        repoURL: https://github.com/cpetersbcom/gitops-demo-de.git
         targetRevision: HEAD
-        path: 'supervisors/uat1'
-        directory:
-          include: '{{ .path.filename }}'
+        path: '{{.path.path}}'
       destination:
-        name: uat1-supervisor
-        namespace: cpeters-uat1-z4w5j
+        server: https://auto.vcf02.showcase.tmm.broadcom.lab/proxy/k8s/namespaces/urn:vcloud:namespace:b4cce785-d195-49c6-ba1f-db6200fbc64f
+        namespace: cpeters-de-stage-jn95s
       syncPolicy:
         automated:
           prune: false
@@ -34,6 +32,6 @@ spec:
         - CreateNamespace=false
   syncPolicy:
     # Prevents ApplicationSet controller from modifying or deleting Applications
-    applicationsSync: create-update
+    applicationsSync: create-only
     # Prevent an Application's child resources from being deleted, when the parent Application is deleted
     preserveResourcesOnDeletion: true

@@ -2,12 +2,12 @@ apiVersion: argocd-service.vsphere.vmware.com/v1alpha1
 kind: ManagedEntity
 metadata:
   name: supervisor
-  namespace: cpeters-uat1-z4w5j
+  namespace: cpeters-de-stage-jn95s
 spec:
-  clusterName: uat1-supervisor
-  argoCDProject: uat1-capi
+  clusterName: stage-supervisor
+  argoCDProject: stage-capi
   targetRef:
     apiGroup: ""
     kind: Namespace
-    name: cpeters-uat1-z4w5j
+    name: cpeters-de-stage-jn95s
     project: default-project
