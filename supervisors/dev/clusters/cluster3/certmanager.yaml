@@ -1,8 +1,8 @@
 apiVersion: addons.kubernetes.vmware.com/v1alpha1
 kind: AddonInstall
 metadata:
-  name: cert-manager-8454z
-  namespace: cpeters-dev1-zg2v4
+  name: cert-manager-dev-experiment1
+  namespace: cpeters-de-dev-dblb5
 spec:
   addonRef:
     name: cert-manager
