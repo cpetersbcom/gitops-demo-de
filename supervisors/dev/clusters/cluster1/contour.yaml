@@ -1,0 +1,16 @@
+apiVersion: addons.kubernetes.vmware.com/v1alpha1
+kind: AddonInstall
+metadata:
+  name: contour-dev-cluster1
+  namespace: cpeters-de-dev-dblb5
+spec:
+  releaseFilter:
+    ref:
+      name: contour.kubernetes.vmware.com.1.33.1-vmware.1-vks.1    # supported addonreleases name
+      namespace: vmware-system-vks-public
+  addonRef:
+    name: contour     # Install this addon
+  clusters:
+  - selector:         # Select clusters with this labels
+      matchLabels:
+        cluster.x-k8s.io/cluster-name: dev-cluster1
