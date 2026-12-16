@@ -23,11 +23,6 @@ spec:
         value: best-effort-medium
       - name: storageClass
         value: lvn-w01d-cl01-optimal-datastore-default-policy-autoraid
-      - name: vsphereOptions
-        value:
-          persistentVolumes:
-            defaultStorageClass: >-
-              lvn-w01d-cl01-optimal-datastore-default-policy-autoraid-latebinding
     controlPlane:
       replicas: 1
       metadata:
